@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Merfonte — brag</title>
+<!-- the site's own stylesheet: fonts, colours, classes, keyframes -->
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  /* video-scale overrides only: sizes and placement, never new colours */
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body { font-size: 22px; }
+  .scene { position: absolute; inset: 0; display: none; z-index: 1; }
+  .center { display: grid; place-items: center; text-align: center; }
+  .col { display: flex; flex-direction: column; align-items: center; }
+
+  /* 1 · hook */
+  #s1 .caption { font-size: 22px; }
+  #s1 .heading { font-family: var(--serif); font-weight: 300; font-size: 168px; line-height: 1.06;
+                 letter-spacing: -0.015em; color: #f5f0e7; margin: 34px 0 0; }
+  #s1 .thesis-line { position: relative; font-family: var(--serif); font-weight: 300; font-size: 60px;
+                     color: var(--gold-lo); margin: 56px 0 0; padding-top: 56px; letter-spacing: -0.008em; }
+  #s1 .rule { position: absolute; top: 0; left: 50%; width: 110px; height: 1.5px; background: var(--gold);
+              transform-origin: center; }
+
+  /* 2 & 6 · lockup in the rings */
+  .hero::before { display: none; }
+  .glow { position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 46%, rgba(62,98,140,.40) 0%, transparent 70%); }
+  .ripple { width: 1500px; top: 46%; }
+  .ripple span { animation-duration: 10s; }
+  .ripple span:nth-child(2) { animation-delay: -2s; }
+  .ripple span:nth-child(3) { animation-delay: -4s; }
+  .ripple span:nth-child(4) { animation-delay: -6s; }
+  .ripple span:nth-child(5) { animation-delay: -8s; }
+  .lockup { width: 760px; }
+  #s2 .caption, #s6 .caption { font-size: 22px; }
+  .url { font-family: var(--sans); font-weight: 300; font-size: 44px; letter-spacing: .08em; color: #f5f0e7; margin: 44px 0 0; }
+
+  /* 3 · the name */
+  #s3 .waves { position: absolute; top: 150px; left: 0; height: 90px; margin: 0; }
+  #s3 .chapter-inner { position: absolute; left: 170px; right: 170px; top: 330px; max-width: none;
+                       grid-template-columns: 1fr 1fr; gap: 120px; align-items: start; }
+  #s3 .num { font-size: 26px; margin-bottom: 36px; }
+  #s3 .heading { font-family: var(--serif); font-weight: 300; font-size: 132px; line-height: 1.04;
+                 letter-spacing: -0.015em; color: #f5f0e7; margin: 0; }
+  #s3 .pull { font-size: 50px; line-height: 1.32; max-width: 760px; padding-left: 40px; margin: 70px 0 0; }
+  #s3 .pull::before { width: 1.5px; }
+
+  /* 4 · the rules (the promise strip) */
+  #s4 .promise-inner { position: absolute; left: 110px; right: 110px; top: 50%; transform: translateY(-50%);
+                       max-width: none; grid-template-columns: repeat(5, 1fr); gap: 0; }
+  #s4 .promise-item { border-left: 1px solid var(--hair); padding: 60px 20px; gap: 40px; }
+  #s4 .promise-item:first-child { border-left: 0; }
+  #s4 .promise-item svg { width: 124px; stroke-width: 1.1; }
+  #s4 .promise-item p { font-size: 25px; letter-spacing: .16em; line-height: 1.6; }
+  #s4 .promise-item p span { font-size: 19px; margin-top: 12px; }
+
+  /* 5 · waitlist */
+  #s5 .signup-inner { position: absolute; left: 330px; top: 260px; width: 1260px; max-width: none; }
+  #s5 .num { font-size: 26px; margin-bottom: 30px; }
+  #s5 .heading { font-size: 120px; margin: 0 0 30px; line-height: 1.08; }
+  #s5 .capture { max-width: 1000px; margin: 60px 0 0; gap: 40px; }
+  #s5 .capture input { font-size: 40px; padding: 18px 4px; flex: 1 1 auto; border-bottom-width: 1.5px; }
+  #s5 .capture button { font-size: 28px; padding: 18px 0; border-bottom-width: 1.5px; }
+  #s5 .typed { color: var(--cream); }
+  .caret { display: inline-block; width: 2px; height: 44px; background: var(--gold-lo); vertical-align: -8px; margin-left: 3px; }
+  .cursor { position: absolute; width: 36px; z-index: 5; }
+</style>
+</head>
+<body>
+
+<!-- 1 · hook -->
+<section class="scene center" id="s1">
+  <div class="col">
+    <p class="caption" id="s1cap">Skincare after forty</p>
+    <h2 class="heading" id="s1head">Not anti-aging.</h2>
+    <p class="thesis-line" id="s1line"><span class="rule" id="s1rule"></span>For skin that has changed.</p>
+  </div>
+</section>
+
+<!-- 2 · reveal -->
+<section class="scene center hero" id="s2" style="min-height:0;padding:0">
+  <div class="glow"></div>
+  <div class="ripple" id="rip2"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="col" style="position:relative;transform:translateY(-30px)">
+    <img class="lockup" id="s2logo" src="/assets/img/logo-gold-v2@2x.png" alt="">
+    <p class="caption" id="s2cap" style="margin-top:56px">A curated online store · Launching 2026</p>
+  </div>
+</section>
+
+<!-- 3 · the name -->
+<section class="scene" id="s3">
+  <svg class="waves" id="s3waves" viewBox="0 0 1200 40" preserveAspectRatio="none">
+    <path d="M0,20 C100,4 200,4 300,20 S500,36 600,20 S800,4 900,20 S1100,36 1200,20" fill="none" stroke="currentColor" stroke-width="1"/>
+    <path d="M0,28 C100,14 200,14 300,28 S500,42 600,28 S800,14 900,28 S1100,42 1200,28" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
+  </svg>
+  <div class="chapter-inner">
+    <div class="lead">
+      <p class="num" id="s3num">02 — The name</p>
+      <h2 class="heading" id="s3head">A spring<br>in the sea.</h2>
+    </div>
+    <div class="rest">
+      <p class="pull" id="s3pull">We took the name because it describes a mechanism, not a mood.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · the rules -->
+<section class="scene promise" id="s4" style="border:0;padding:0">
+  <div class="promise-inner">
+    <div class="promise-item">
+      <svg viewBox="0 0 48 48"><g class="swell">
+        <path pathLength="1" d="M7 17c5.7-6.4 11.3-6.4 17 0s11.3 6.4 17 0"/>
+        <path pathLength="1" d="M7 24c5.7-6.4 11.3-6.4 17 0s11.3 6.4 17 0"/>
+        <path pathLength="1" d="M7 31c5.7-6.4 11.3-6.4 17 0s11.3 6.4 17 0"/>
+      </g></svg>
+      <p>Marine<br>source<span>the name, and the story</span></p>
+    </div>
+    <div class="promise-item">
+      <svg viewBox="0 0 48 48">
+        <path pathLength="1" d="M20 6h8"/>
+        <path pathLength="1" d="M21.6 6v13.4L12.2 36.8A3.4 3.4 0 0 0 15.2 42h17.6a3.4 3.4 0 0 0 3-5.2L26.4 19.4V6"/>
+        <path pathLength="1" class="level" d="M16.6 32.5h14.8"/>
+      </svg>
+      <p>European<br>laboratories<span>where it is made</span></p>
+    </div>
+    <div class="promise-item">
+      <svg viewBox="0 0 48 48">
+        <path pathLength="1" d="M24 5.5c0 0 12.5 15.6 12.5 22.9a12.5 12.5 0 0 1-25 0C11.5 21.1 24 5.5 24 5.5Z"/>
+        <path pathLength="1" class="glint" d="M17.4 30.4a6.6 6.6 0 0 0 3.2 6.4"/>
+      </svg>
+      <p>Disclosed<br>concentrations<span>what is in the bottle</span></p>
+    </div>
+    <div class="promise-item">
+      <svg viewBox="0 0 48 48">
+        <circle pathLength="1" cx="18.5" cy="24" r="11.5"/>
+        <circle pathLength="1" cx="29.5" cy="24" r="11.5"/>
+      </svg>
+      <p>Women<br>and men<span>the biology is shared</span></p>
+    </div>
+    <div class="promise-item">
+      <svg viewBox="0 0 48 48">
+        <path pathLength="1" d="M15 9h18l8.5 10.5L24 40 6.5 19.5Z"/>
+        <path pathLength="1" d="M6.5 19.5h35"/>
+        <path pathLength="1" d="M15 9l9 10.5L33 9"/>
+      </svg>
+      <p>Cited,<br>not claimed<span>evidence or silence</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · waitlist (real form markup; the address is a placeholder) -->
+<section class="scene signup" id="s5" style="border:0;padding:0">
+  <div class="signup-inner">
+    <p class="num" id="s5num">04 — Waitlist</p>
+    <h2 class="heading" id="s5head">We will write once.</h2>
+    <form class="capture" id="s5form" onsubmit="return false">
+      <input id="email" type="email" placeholder="your@email.com" readonly>
+      <button type="button" id="s5btn">Keep me posted</button>
+    </form>
+  </div>
+  <svg class="cursor" id="cursor" viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1.2L16 21l-2.6 1.2-3.4-6.9L4 19.5Z" fill="#f5f0e7" stroke="#101b2d" stroke-width="1.2" stroke-linejoin="round"/></svg>
+</section>
+
+<!-- 6 · outro -->
+<section class="scene center hero" id="s6" style="min-height:0;padding:0">
+  <div class="glow"></div>
+  <div class="ripple" id="rip6"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="col" style="position:relative;transform:translateY(-20px)">
+    <img class="lockup" id="s6logo" src="/assets/img/logo-gold-v2@2x.png" alt="" style="width:640px">
+    <p class="url" id="s6url">merfonte.com</p>
+    <p class="caption" id="s6cap" style="margin-top:26px">Launching 2026 · Waitlist open</p>
+  </div>
+</section>
+
+<script>
+const B = 60 / 90;                       // one beat at 90 BPM
+const at = b => b * B;
+const SCENES = [                          // [id, startBeat, endBeat]
+  ['s1', 0, 6], ['s2', 6, 12], ['s3', 12, 19], ['s4', 19, 25], ['s5', 25, 29], ['s6', 29, 34],
+];
+const $ = id => document.getElementById(id);
+const clamp = x => Math.max(0, Math.min(1, x));
+const p = (t, s, d) => clamp((t - s) / d);
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const ease = x => { // the site's cubic-bezier(.22,.61,.36,1), close enough
+  return 1 - Math.pow(1 - x, 2.6);
+};
+const inOut = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+
+// the site's reveal: fade + rise 18px (scaled)
+function rise(el, k, dist = 28) {
+  el.style.opacity = k.toFixed(3);
+  el.style.transform = `translateY(${((1 - k) * dist).toFixed(2)}px)`;
+}
+// display type wipes up from its own baseline
+function wipe(el, k) {
+  const e = ease(k);
+  el.style.clipPath = `inset(0 0 ${(100 - 114 * e).toFixed(2)}% 0)`;
+  el.style.opacity = clamp(k * 1.6).toFixed(3);
+  el.style.transform = `translateY(${((1 - e) * 30).toFixed(2)}px)`;
+}
+// chapter label types in from the left
+function typeIn(el, k) {
+  const e = ease(k);
+  el.style.clipPath = `inset(0 ${(100 - 103 * e).toFixed(2)}% 0 0)`;
+}
+function draw(svg, k, stagger = .18) {
+  [...svg.querySelectorAll('path,circle')].forEach((n, i) => {
+    const kk = clamp((k - i * stagger) / (1 - 2 * stagger));
+    n.style.strokeDasharray = 1;
+    n.style.strokeDashoffset = (1 - outCubic(kk)).toFixed(4);
+    n.style.visibility = kk > 0.002 ? 'visible' : 'hidden';   // round caps leave a dot at zero length
+  });
+}
+function ripples(container, t) {
+  container.getAnimations({ subtree: true }).forEach(a => { a.pause(); a.currentTime = t * 1000; });
+}
+
+const EMAIL = 'you@example.com';
+
+window.renderAt = function (t) {
+  // scene visibility + dip through the background at each cut
+  for (const [id, sb, eb] of SCENES) {
+    const s = at(sb), e = at(eb), el = $(id);
+    const on = t >= s && t < e;
+    el.style.display = on ? (el.classList.contains('center') ? 'grid' : 'block') : 'none';
+    if (!on) continue;
+    const fin = sb === 0 ? 1 : p(t, s, 0.30);
+    const fout = eb === 34 ? 1 : 1 - p(t, e - 0.30, 0.30);
+    el.style.opacity = Math.min(fin, fout).toFixed(3);
+  }
+
+  // 1 · hook
+  typeIn($('s1cap'), p(t, 0.10, 0.9));
+  wipe($('s1head'), p(t, at(1), 1.1));
+  $('s1rule').style.transform = `translateX(-50%) scaleX(${ease(p(t, at(3), 0.9)).toFixed(3)})`;
+  rise($('s1line'), outCubic(p(t, at(3) + 0.15, 0.8)));
+  // a slow push-in keeps the long hold alive
+  $('s1').firstElementChild.style.transform = `scale(${(1 + 0.025 * p(t, 0, at(6))).toFixed(4)})`;
+
+  // 2 · reveal
+  if (t >= at(6) - 0.1 && t < at(12)) {
+    ripples($('rip2'), t - at(6) + 2.2);
+    $('rip2').style.opacity = outCubic(p(t, at(6), 1.2)).toFixed(3);
+    const k = outCubic(p(t, at(6) + 0.1, 1.3));
+    rise($('s2logo'), k, 46);
+    $('s2logo').style.transform += ` scale(${(0.96 + 0.04 * k + 0.02 * p(t, at(6), at(6))).toFixed(4)})`;
+    rise($('s2cap'), outCubic(p(t, at(8), 0.8)));
+  }
+
+  // 3 · the name
+  if (t >= at(12) && t < at(19)) {
+    const w = $('s3waves');
+    w.style.transform = `translateX(${(-60 + 60 * outCubic(p(t, at(12), at(7)))).toFixed(1)}px)`;
+    w.style.opacity = (0.62 * outCubic(p(t, at(12), 0.8))).toFixed(3);
+    typeIn($('s3num'), p(t, at(12) + 0.1, 0.8));
+    wipe($('s3head'), p(t, at(12) + 0.3, 1.15));
+    const pk = outCubic(p(t, at(14), 0.8));
+    rise($('s3pull'), pk);
+    // the gold rule beside the pull-quote draws downward (a ::before, so via a rule)
+    ruleK = ease(p(t, at(14) + 0.2, 1.05));
+    pullRule.textContent = `#s3pull::before{transform:scaleY(${ruleK.toFixed(3)})}`;
+  }
+
+  // 4 · the rules: one icon per beat
+  if (t >= at(19) && t < at(25)) {
+    document.querySelectorAll('#s4 .promise-item').forEach((item, i) => {
+      const s = at(19 + i) + 0.05;
+      rise(item.querySelector('p'), outCubic(p(t, s + 0.15, 0.7)), 22);
+      item.style.opacity = '1';
+      draw(item.querySelector('svg'), p(t, s, 1.5));
+      const swell = item.querySelector('.swell');
+      if (swell) swell.style.transform = `translateX(${(1.1 * Math.sin((t - s) * 0.9)).toFixed(3)}px)`;
+    });
+    // the dividers fade in with the strip
+    document.querySelectorAll('#s4 .promise-item').forEach((item, i) => {
+      item.style.borderLeftColor = `rgba(205,174,127,${(0.2 * p(t, at(19 + i), 0.6)).toFixed(3)})`;
+    });
+  }
+
+  // 5 · waitlist
+  if (t >= at(25) && t < at(29)) {
+    typeIn($('s5num'), p(t, at(25) + 0.05, 0.6));
+    wipe($('s5head'), p(t, at(25) + 0.15, 0.9));
+    rise($('s5form'), outCubic(p(t, at(25) + 0.35, 0.6)));
+    const ts = at(26) + 0.05, te = at(27) + 0.3;          // typing window
+    const n = Math.round(EMAIL.length * p(t, ts, te - ts));
+    const inp = $('email');
+    inp.value = EMAIL.slice(0, n);
+    inp.style.borderBottomColor = t > ts ? 'var(--gold)' : '';
+    // cursor glides to the button, clicks on beat 28
+    const btn = $('s5btn').getBoundingClientRect();
+    const tx = btn.left + btn.width * 0.55, ty = btn.top + btn.height * 0.55;
+    const k = inOut(p(t, at(27) - 0.05, 0.62));
+    const x = 1500 + (tx - 1500) * k, y = 900 + (ty - 900) * k;
+    const cur = $('cursor');
+    cur.style.opacity = clamp(p(t, at(26.5), 0.3)).toFixed(3);
+    const press = t >= at(28) && t < at(28) + 0.16;
+    cur.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${press ? 0.86 : 1})`;
+    const clicked = t >= at(28);
+    $('s5btn').style.color = clicked ? '#f5f0e7' : '';
+    $('s5btn').style.borderBottomColor = clicked ? 'var(--gold-lo)' : '';
+  }
+
+  // 6 · outro
+  if (t >= at(29)) {
+    ripples($('rip6'), t - at(29) + 1.0);
+    $('rip6').style.opacity = outCubic(p(t, at(29), 1.0)).toFixed(3);
+    const k = outCubic(p(t, at(29) + 0.05, 1.0));
+    rise($('s6logo'), k, 40);
+    rise($('s6url'), outCubic(p(t, at(30), 0.8)));
+    rise($('s6cap'), outCubic(p(t, at(30) + 0.35, 0.8)));
+  }
+};
+
+let ruleK = 0;
+const pullRule = document.createElement('style');
+document.head.appendChild(pullRule);
+
+window.ready = async function () {
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  // force every face we use to load before the first capture
+  await Promise.all(['300 20px Spectral', '300 20px Inter', '400 20px Inter'].map(f => document.fonts.load(f, 'Aa')));
+  return true;
+};
+</script>
+</body>
+</html>
